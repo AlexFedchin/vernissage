@@ -1,0 +1,61 @@
+{
+  "name": "vernissage",
+  "productName": "Vernissage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "See your artwork hanging in real interiors",
+  "author": "Vernissage",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "build": "vite build && esbuild electron/main.ts electron/preload.ts --bundle --platform=node --external:electron --outdir=dist-electron --log-level=warning",
+    "start": "npm run build && electron .",
+    "check": "tsc --noEmit",
+    "dist": "npm run build && electron-builder --win"
+  },
+  "build": {
+    "appId": "app.vernissage.desktop",
+    "productName": "Vernissage",
+    "files": [
+      "dist/**",
+      "dist-electron/**",
+      "build/icon.png",
+      "!node_modules/**"
+    ],
+    "extraResources": [
+      {
+        "from": "rooms",
+        "to": "rooms"
+      }
+    ],
+    "directories": {
+      "output": "../release"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Vernissage-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Vernissage-Portable-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource/instrument-serif": "^6.0.0",
+    "@types/node": "^26.6.12",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "utif2": "^4.1.0",
+    "vite": "^8.4.6"
+  }
+}

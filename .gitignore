@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-electron/
+/release/
+/studio/assets/
+/studio/out/
+/studio/preview/
+/app/test/out/
+__pycache__/
+*.log
